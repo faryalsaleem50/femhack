@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Faryal Resume Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-50">
+    <!-- TOP NAVBAR -->
+<header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <!-- Left logo -->
+      <div class="flex items-center space-x-2">
+        <div
+          class="w-9 h-9 rounded-md bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-slate-950 font-bold text-sm"
+        >
+          F
+        </div>
+        <span class="text-lg font-semibold tracking-tight text-slate-50">
+          faryal<span class="text-teal-400">resume</span>.dev
+        </span>
+      </div>
+
+      <!-- Center nav links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm">
+        <a
+          href="resume template.html"
+          class="text-slate-200 hover:text-teal-300 transition px-3 py-1 rounded"
+        >
+          Resume Templates
+        </a>
+        <button
+          id="btnResumeExamples"
+          class="text-slate-200 hover:text-teal-300 transition"
+        >
+          Resume Examples
+        </button>
+        <button
+          class="text-slate-200 hover:text-teal-300 transition"
+        >
+          FAQ
+        </button>
+      </nav>
+
+      <!-- Right buttons -->
+      <div class="flex items-center space-x-4 text-sm">
+        <button id="logoutBtn" class="text-slate-200 hover:text-teal-300 transition">
+          Log out
+        </button>
+        <button
+          id="btnMyResume"
+          class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-medium px-4 py-2 rounded-md transition"
+        >
+          my resume
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ✅ Yahan se alag section -->
+<section id="myResumeSection" class="pb-16 hidden">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-50">
+        My Resume
+      </h2>
+      <p class="text-sm text-slate-400 mt-2">
+        Your personal resumes. Edit or delete them here.
+      </p>
+    </div>
+
+    <div id="myResumesContainer" class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Yahan tumhari personal resumes aayengi -->
+    </div>
+  </div>
+</section>
+
+<!-- RESUME EXAMPLES SECTION -->
+<section id="resumeExamplesSection" class="pb-16 hidden">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-50">
+        Resume Examples
+      </h2>
+      <p class="text-sm text-slate-400 mt-2">
+        Your saved resumes will appear here.
+      </p>
+    </div>
+
+    <div id="savedResumesContainer" class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Yahan saved resumes ke divs aayenge -->
+    </div>
+  </div>
+</section>
+
+    <!-- HERO SECTION -->
+    <main class="max-w-6xl mx-auto px-4">
+      <section class="py-16 md:py-20 grid md:grid-cols-2 gap-12 items-center">
+        <!-- LEFT TEXT -->
+        <div>
+          <p class="uppercase text-xs tracking-[0.2em] text-teal-300 mb-3">
+            femhack 2026 · resume builder
+          </p>
+
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-5">
+            Build a resume <br />
+            that stands out in <br />
+            <span class="text-teal-300">industry & career</span>
+          </h1>
+
+          <p class="text-slate-300 mb-7 max-w-md">
+            Design a clean, ATS‑friendly resume in minutes. Your skills, your
+            story, presented in a bold monochrome layout.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-7">
+            <button
+              class="bg-slate-50 hover:bg-slate-200 text-slate-950 font-medium px-5 py-3 rounded-md transition text-sm"
+            >
+              Start my resume
+            </button>
+            <label
+              class="bg-slate-900 hover:bg-slate-800 text-teal-300 border border-slate-700 font-medium px-5 py-3 rounded-md transition text-sm cursor-pointer"
+            >
+              Upload existing resume
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                class="hidden"
+                id="uploadResumeInput"
+              />
+            </label>
+          </div>
+
+          <div class="flex items-center space-x-2 text-sm text-slate-300 mb-2">
+            <span class="text-teal-300 text-lg">●</span>
+            <span>Focused, minimal design for remote‑ready resumes.</span>
+          </div>
+
+          <div class="flex items-center space-x-2 text-sm text-slate-400">
+            <span class="font-semibold text-teal-300">★ 4.8</span>
+            <span>Loved by developers &amp; designers worldwide.</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (IMAGE) -->
+        <div class="hidden md:flex justify-center">
+          <div
+            class="w-80 h-96 rounded-xl overflow-hidden shadow-[0_0_0_1px_rgba(15,23,42,0.9)] border border-slate-800 bg-slate-900"
+          >
+            <img
+              src="https://t3.ftcdn.net/jpg/03/24/37/62/240_F_324376280_ReLuy4kyeMl8kUXFersO4GDJGsGQHl9Z.jpg"
+              alt="Resume preview"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RESUMES CREATED TODAY SECTION -->
+    <section class="pb-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-50">
+            Resumes created today
+          </h2>
+          <p class="text-sm text-slate-400 mt-2">
+            Fresh, modern resumes crafted by creators just like you.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1 -->
+          <div
+            class="bg-slate-900 border border-slate-800 rounded-2xl p-5 h-40 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform"
+          >
+            <p class="text-xs uppercase tracking-wide text-teal-300 mb-2">
+              Frontend dev
+            </p>
+            <h3 class="text-base font-semibold text-slate-50">
+              Sana · Karachi
+            </h3>
+            <p class="text-sm text-slate-400 mt-3">
+              Tailored for remote React and UI roles.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-slate-900 border border-slate-800 rounded-2xl p-5 h-40 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform"
+          >
+            <p class="text-xs uppercase tracking-wide text-teal-300 mb-2">
+              Data analyst
+            </p>
+            <h3 class="text-base font-semibold text-slate-50">
+              Ahmed · Lahore
+            </h3>
+            <p class="text-sm text-slate-400 mt-3">
+              Clean layout for numbers, charts, and insights.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-slate-900 border border-slate-800 rounded-2xl p-5 h-40 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform"
+          >
+            <p class="text-xs uppercase tracking-wide text-teal-300 mb-2">
+              UI designer
+            </p>
+            <h3 class="text-base font-semibold text-slate-50">
+              Ayesha · Islamabad
+            </h3>
+            <p class="text-sm text-slate-400 mt-3">
+              Minimal black &amp; white portfolio‑style resume.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div
+            class="bg-slate-900 border border-slate-800 rounded-2xl p-5 h-40 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform"
+          >
+            <p class="text-xs uppercase tracking-wide text-teal-300 mb-2">
+              Full‑stack dev
+            </p>
+            <h3 class="text-base font-semibold text-slate-50">
+              Bilal · Remote
+            </h3>
+            <p class="text-sm text-slate-400 mt-3">
+              Built for Supabase, Node, and cloud projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVICE / COACHING CTA SECTION -->
+    <section class="pb-20">
+      <div
+        class="max-w-5xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-slate-950/40"
+      >
+        <div class="grid md:grid-cols-2">
+          <!-- LEFT IMAGE -->
+          <div class="relative h-64 md:h-full">
+            <img
+              src="https://thumbs.dreamstime.com/b/need-some-advice-text-magnifying-glass-yellow-background-397991466.jpg"
+              alt="Career advice"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-tr from-slate-950/60 via-slate-900/10 to-transparent"
+            ></div>
+          </div>
+
+          <!-- RIGHT TEXT -->
+          <div class="p-7 md:p-9 flex flex-col justify-center">
+            <h2 class="text-2xl md:text-3xl font-semibold text-slate-50 mb-3">
+              Need some advice?
+            </h2>
+            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+              98% of our coaching clients receive a job offer within 12 weeks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-16 border-t border-slate-800">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-semibold text-slate-50">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-sm text-slate-400 mt-2">
+            Everything you need to know about using this resume builder.
+          </p>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <!-- Question 1 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl">
+            <button
+              class="w-full flex justify-between items-center px-5 py-4 text-left text-sm md:text-base text-slate-50"
+              data-faq-toggle
+            >
+              <span>What is a resume builder?</span>
+              <span class="text-slate-400 text-lg" data-faq-icon>+</span>
+            </button>
+            <div
+              class="px-5 pb-4 text-sm text-slate-300 hidden"
+              data-faq-content
+            >
+              A resume builder is an online tool that helps you organize your
+              experience, skills, and education into a professional document
+              without needing any design skills.
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl">
+            <button
+              class="w-full flex justify-between items-center px-5 py-4 text-left text-sm md:text-base text-slate-50"
+              data-faq-toggle
+            >
+              <span>Can I edit my resume after downloading?</span>
+              <span class="text-slate-400 text-lg" data-faq-icon>+</span>
+            </button>
+            <div
+              class="px-5 pb-4 text-sm text-slate-300 hidden"
+              data-faq-content
+            >
+              Yes, you can come back any time, update your information, and
+              download a new version of your resume in seconds.
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl">
+            <button
+              class="w-full flex justify-between items-center px-5 py-4 text-left text-sm md:text-base text-slate-50"
+              data-faq-toggle
+            >
+              <span>Is this resume builder free to use?</span>
+              <span class="text-slate-400 text-lg" data-faq-icon>+</span>
+            </button>
+            <div
+              class="px-5 pb-4 text-sm text-slate-300 hidden"
+              data-faq-content
+            >
+              You can create, edit, and preview your resume for free. Premium
+              features like advanced templates can be added later if you need
+              them.
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl">
+            <button
+              class="w-full flex justify-between items-center px-5 py-4 text-left text-sm md:text-base text-slate-50"
+              data-faq-toggle
+            >
+              <span>Will my data be saved securely?</span>
+              <span class="text-slate-400 text-lg" data-faq-icon>+</span>
+            </button>
+            <div
+              class="px-5 pb-4 text-sm text-slate-300 hidden"
+              data-faq-content
+            >
+              Your resumes are stored securely in the cloud and linked to your
+              account, so only you can view, edit, or delete them.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRA LARGE BLACK & WHITE FOOTER -->
+    <footer class="mt-20 border-t border-neutral-800 bg-black text-white">
+      <div class="max-w-6xl mx-auto px-4 py-20 md:py-24">
+        <div class="grid gap-14 md:grid-cols-4">
+          <!-- Brand -->
+          <div class="md:col-span-2 space-y-5">
+            <div class="flex items-center space-x-3">
+              <div
+                class="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-black font-bold text-base"
+              >
+                ✨
+              </div>
+              <span class="text-lg font-semibold">
+                faryal<span class="text-gray-300">resume</span>.dev
+              </span>
+            </div>
+            <p class="text-sm text-gray-300 max-w-md leading-relaxed">
+              A clean, black &amp; white resume builder designed to make your skills
+              shine. Simple UI, powerful results — perfect for remote‑ready resumes. 💼
+            </p>
+          </div>
+
+          <!-- Product links -->
+          <div class="space-y-5">
+            <h3 class="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+              Product
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-200">
+              <li><a href="#" class="hover:text-white transition">Resume templates</a></li>
+              <li><a href="#" class="hover:text-white transition">Examples gallery</a></li>
+              <li><a href="#" class="hover:text-white transition">Cover letters</a></li>
+              <li><a href="#" class="hover:text-white transition">Download as PDF</a></li>
+            </ul>
+          </div>
+
+          <!-- Support links -->
+          <div class="space-y-5">
+            <h3 class="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+              Support
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-200">
+              <li><a href="#" class="hover:text-white transition">Help center</a></li>
+              <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+              <li><a href="#" class="hover:text-white transition">Contact us</a></li>
+              <li><a href="#" class="hover:text-white transition">Privacy &amp; terms</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-16 pt-6 border-t border-neutral-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <p class="text-xs text-gray-500">
+            © 2026 Faryal Resume Builder. All rights reserved.
+          </p>
+          <p class="text-xs text-gray-500">
+            Crafted with ❤️, ☕ and clean code for FemHack 2026.
+          </p>
+        </div>
+      </div>
+    </footer>
+<script>
+  // 1. Supabase auth
+  document.addEventListener("DOMContentLoaded", async function() {
+    if (typeof supabase === 'undefined') {
+      console.error("Supabase library not loaded!");
+      return;
+    }
+
+    const SUPABASE_URL = "https://hrirvzyfiepivaxwhsvx.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhyaXJ2enlmaWVwaXZheHdoc3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyMTk0NTcsImV4cCI6MjA3NTc5NTQ1N30.scSsSbQVXujst-yo0i-2X50i0HFThBL04kZY9GHdBbM";
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async function() {
+        console.log("🔐 Logging out...");
+
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+
+          if (!error) {
+            console.log("✅ Logout successful!");
+            window.location.href = "index.html";
+          } else {
+            console.error("❌ Logout error:", error);
+            alert("Logout failed, try again");
+          }
+        } catch (err) {
+          console.error("Logout error:", err);
+          alert("Network error");
+        }
+      });
+    } else {
+      console.error("Logout button not found! ");
+    }
+  });
+
+  // 2. Resume Examples button se section show/hide
+  const btnResumeExamples = document.getElementById("btnResumeExamples");
+  const resumeExamplesSection = document.getElementById("resumeExamplesSection");
+
+  if (btnResumeExamples && resumeExamplesSection) {
+    btnResumeExamples.addEventListener("click", () => {
+      resumeExamplesSection.classList.toggle("hidden");
+    });
+  } else {
+    console.error("btnResumeExamples or resumeExamplesSection not found!");
+  }
+
+  // 3. My Resume button se section show/hide
+  const btnMyResume = document.getElementById("btnMyResume");
+  const myResumeSection = document.getElementById("myResumeSection");
+
+  if (btnMyResume && myResumeSection) {
+    btnMyResume.addEventListener("click", () => {
+      myResumeSection.classList.toggle("hidden");
+      resumeExamplesSection.classList.add("hidden"); // agar dono ek saath show na ho
+    });
+  } else {
+    console.error("btnMyResume or myResumeSection not found!");
+  }
+
+  // 4. localStorage se saved + uploaded resumes render karo (public examples)
+  function renderSavedResumes() {
+    const container = document.getElementById("savedResumesContainer");
+    if (!container) return;
+
+    const saved = JSON.parse(localStorage.getItem("savedResumes") || "[]");
+    const uploaded = JSON.parse(localStorage.getItem("uploadedResumes") || "[]");
+
+    container.innerHTML = "";
+
+    // Saved resumes (template se bana hua)
+    saved.forEach((resume) => {
+      const skills = resume.skills.split(",").map((s) => s.trim()).filter(Boolean);
+      const expLines = resume.experience.split("\n").filter(Boolean);
+
+      const imgTag = resume.image
+        ? `<img src="${resume.image}" class="w-16 h-16 rounded-full border-2 border-gray-300 object-cover" alt="Profile" />`
+        : "";
+
+      const div = document.createElement("div");
+      div.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 h-48 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform cursor-pointer";
+      div.innerHTML = `
+        <div class="flex items-center gap-3 mb-2">
+          <div>${imgTag}</div>
+          <div>
+            <h3 class="text-base font-semibold text-slate-50">${resume.name}</h3>
+            <p class="text-xs text-slate-400">${resume.role}</p>
+            <p class="text-xs text-slate-500">${resume.template} Template</p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 mb-1">
+          <strong>Skills:</strong> ${skills.slice(0, 3).join(", ")}${skills.length > 3 ? "..." : ""}
+        </div>
+        <div class="text-xs text-slate-400 mb-1">
+          <strong>Experience:</strong> ${expLines.length} items
+        </div>
+        <button class="w-full px-3 py-1 bg-teal-400 text-slate-950 text-xs rounded hover:bg-teal-300 mt-2">
+          Open Resume
+        </button>
+      `;
+
+      div.querySelector("button").addEventListener("click", () => {
+        localStorage.setItem("currentResume", JSON.stringify(resume));
+        window.location.href = "resume template.html";
+      });
+
+      container.appendChild(div);
+    });
+
+    // Uploaded resumes (pic / file)
+    uploaded.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 h-48 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform cursor-pointer";
+      div.innerHTML = `
+        <p class="text-xs uppercase tracking-wide text-teal-300 mb-2">
+          ${item.type === "image" ? "Image" : "File"}
+        </p>
+        <h3 class="text-base font-semibold text-slate-50">
+          ${item.name}
+        </h3>
+        <p class="text-sm text-slate-400 mt-3">
+          Size: ${item.size ? (item.size / 1024).toFixed(1) + " KB" : "N/A"}
+        </p>
+        <button class="w-full px-3 py-1 bg-teal-400 text-slate-950 text-xs rounded hover:bg-teal-300 mt-2">
+          Open Resume
+        </button>
+      `;
+
+      div.querySelector("button").addEventListener("click", () => {
+        localStorage.setItem("currentResume", JSON.stringify(item));
+        window.location.href = "resume template.html";
+      });
+
+      container.appendChild(div);
+    });
+  }
+
+  // Page load pe                           
+  renderSavedResumes();
+
+  // 5. localStorage se my resumes render karo (sirf tumhari)
+  function renderMyResumes() {
+    const container = document.getElementById("myResumesContainer");
+    if (!container) return;
+
+    const myResumes = JSON.parse(localStorage.getItem("myResumes") || "[]");
+
+    container.innerHTML = "";
+
+    myResumes.forEach((resume, index) => {
+      const skills = resume.skills.split(",").map((s) => s.trim()).filter(Boolean);
+      const expLines = resume.experience.split("\n").filter(Boolean);
+
+      const imgTag = resume.image
+        ? `<img src="${resume.image}" class="w-16 h-16 rounded-full border-2 border-gray-300 object-cover" alt="Profile" />`
+        : "";
+
+      const div = document.createElement("div");
+      div.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 h-48 shadow-lg shadow-slate-950/40 hover:border-teal-400 hover:-translate-y-1 transition transform";
+      div.innerHTML = `
+        <div class="flex items-center gap-3 mb-2">
+          <div>${imgTag}</div>
+          <div>
+            <h3 class="text-base font-semibold text-slate-50">${resume.name}</h3>
+            <p class="text-xs text-slate-400">${resume.role}</p>
+            <p class="text-xs text-slate-500">${resume.template} Template</p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 mb-1">
+          <strong>Skills:</strong> ${skills.slice(0, 3).join(", ")}${skills.length > 3 ? "..." : ""}
+        </div>
+        <div class="text-xs text-slate-400 mb-1">
+          <strong>Experience:</strong> ${expLines.length} items
+        </div>
+        <div class="flex gap-2 mt-2">
+          <button class="edit-btn px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-400">
+            Edit
+          </button>
+          <button class="delete-btn px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-400">
+            Delete
+          </button>
+        </div>
+      `;
+
+      // Edit button
+      div.querySelector(".edit-btn").addEventListener("click", () => {
+        localStorage.setItem("currentResume", JSON.stringify(resume));
+        window.location.href = "resume template.html";
+      });
+
+      // Delete button
+      div.querySelector(".delete-btn").addEventListener("click", () => {
+        if (confirm("Delete this resume?")) {
+          const updatedMyResumes = myResumes.filter((_, i) => i !== index);
+          localStorage.setItem("myResumes", JSON.stringify(updatedMyResumes));
+
+          // Resume Examples se bhi hata do (agar same data hai)
+          const allSaved = JSON.parse(localStorage.getItem("savedResumes") || "[]");
+          const updatedAll = allSaved.filter((r) => r.name !== resume.name || r.role !== resume.role);
+          localStorage.setItem("savedResumes", JSON.stringify(updatedAll));
+
+          renderMyResumes();   // My Resume update
+          renderSavedResumes(); // Resume Examples update
+        }
+      });
+
+      container.appendChild(div);
+    });
+  }
+
+ 
+  renderMyResumes();
+
+  // 6. Upload existing resume file input
+  const uploadInput = document.getElementById("uploadResumeInput");
+
+  if (uploadInput) {
+    uploadInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const imageDataUrl = e.target.result;
+
+          const uploaded = JSON.parse(localStorage.getItem("uploadedResumes") || "[]");
+          uploaded.push({
+            id: Date.now(),
+            name: file.name,
+            type: "image",
+            data: imageDataUrl,
+          });
+          localStorage.setItem("uploadedResumes", JSON.stringify(uploaded));
+
+          alert("✅ Resume image uploaded and saved!");
+          renderSavedResumes(); 
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const uploaded = JSON.parse(localStorage.getItem("uploadedResumes") || "[]");
+        uploaded.push({
+          id: Date.now(),
+          name: file.name,
+          type: file.type,
+          size: file.size,
+        });
+        localStorage.setItem("uploadedResumes", JSON.stringify(uploaded));
+
+        alert("✅ Resume file uploaded and saved!");
+        renderSavedResumes(); 
+      }
+    });
+  } else {
+    console.error("uploadResumeInput not found!");
+  }
+</script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; }
+    #editForm, #resumePreview { display: none; }
+    .resume-preview { min-height: 800px; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm p-4">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold text-gray-800">Resume Builder</h1>
+      <button id="btnSave" class="px-4 py-1 bg-blue-600 text-white rounded text-sm">Save</button>
+    </div>
+  </nav>
+
+  <!-- Template Select (5 divs) -->
+  <div class="max-w-6xl mx-auto p-6 space-y-4">
+    <h2 class="text-lg font-semibold text-gray-800">Choose Template</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="template-card bg-white border border-gray-200 rounded-lg p-4 text-center cursor-pointer hover:shadow-md" data-template="black">
+        <h3 class="font-medium text-gray-800">Black Resume</h3>
+      </div>
+      <div class="template-card bg-white border border-gray-200 rounded-lg p-4 text-center cursor-pointer hover:shadow-md" data-template="white">
+        <h3 class="font-medium text-gray-800">White Resume</h3>
+      </div>
+      <div class="template-card bg-white border border-gray-200 rounded-lg p-4 text-center cursor-pointer hover:shadow-md" data-template="blue">
+        <h3 class="font-medium text-gray-800">Blue Resume</h3>
+      </div>
+      <div class="template-card bg-white border border-gray-200 rounded-lg p-4 text-center cursor-pointer hover:shadow-md" data-template="modern">
+        <h3 class="font-medium text-gray-800">Modern Resume</h3>
+      </div>
+      <div class="template-card bg-white border border-gray-200 rounded-lg p-4 text-center cursor-pointer hover:shadow-md" data-template="minimal">
+        <h3 class="font-medium text-gray-800">Minimal Resume</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Form  -->
+  <div id="editForm" class="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-6 space-y-6">
+    <h2 class="text-xl font-bold text-gray-800">Edit Resume</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+        <input id="inputName" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="Ahmed Ali" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+        <input id="inputRole" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="Frontend Developer" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
+        <input id="inputCity" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="Karachi, Pakistan" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input id="inputEmail" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="ahmed@example.com" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+        <input id="inputPhone" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="+92 300 1234567" />
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Skills (comma separated)</label>
+        <input id="inputSkills" class="w-full px-3 py-2 border border-gray-300 rounded-md" value="JavaScript, React, Tailwind CSS, Supabase" />
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Experience</label>
+        <textarea id="inputExperience" class="w-full px-3 py-2 border border-gray-300 rounded-md" rows="4">
+Frontend Developer – XYZ Tech
+Jan 2024 – Present
+- Built responsive dashboards with React.
+- Integrated Supabase for auth and real‑time data.
+        </textarea>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Profile Photo (Upload)</label>
+        <input id="inputImage" type="file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md" />
+      </div>
+    </div>
+  </div>
+
+
+  <div id="resumePreview" class="max-w-4xl mx-auto mt-6 px-4 pb-6">
+    <div id="resumeContainer" class="bg-white rounded-lg shadow-lg resume-preview overflow-hidden">
+      <!-- Resume template yahan render hoga -->
+    </div>
+    <div class="flex gap-4 mt-4">
+      <button id="btnEdit" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm">Edit</button>
+      <button id="btnDownloadPDF" class="px-4 py-2 bg-green-600 text-white rounded-md text-sm">Download as PDF</button>
+    </div>
+  </div>
+
+<script>
+  const templateCards = document.querySelectorAll(".template-card");
+  const editForm = document.getElementById("editForm");
+  const resumePreview = document.getElementById("resumePreview");
+  const resumeContainer = document.getElementById("resumeContainer");
+  const btnSave = document.getElementById("btnSave");
+  const btnEdit = document.getElementById("btnEdit");
+  const btnDownloadPDF = document.getElementById("btnDownloadPDF");
+
+  const inputName      = document.getElementById("inputName");
+  const inputRole      = document.getElementById("inputRole");
+  const inputCity      = document.getElementById("inputCity");
+  const inputEmail     = document.getElementById("inputEmail");
+  const inputPhone     = document.getElementById("inputPhone");
+  const inputSkills    = document.getElementById("inputSkills");
+  const inputExperience = document.getElementById("inputExperience");
+  const inputImage     = document.getElementById("inputImage");
+
+  let currentTemplate = "blue";
+  let savedData = { image: "" }; // saved resume data
+
+  // Image ko data URL mein convert kare
+  function loadImageFile(file, callback) {
+    const reader = new FileReader();
+    reader.onload = (e) => callback(e.target.result);
+    reader.readAsDataURL(file);
+  }
+
+  // template
+  function getTemplateHTML(template, data) {
+    const { name, role, city, email, phone, skills, expLines, image } = data;
+
+    const imgTag = image
+      ? `<img src="${image}" class="w-24 h-24 rounded-full border-2 border-gray-300 object-cover" alt="Profile" />`
+      : "";
+
+    if (template === "black") {
+      return `
+        <div class="p-8 bg-black text-white min-h-[700px]">
+          <div class="flex items-center gap-4 mb-6">
+            ${imgTag}
+            <div>
+              <h1 class="text-3xl font-bold">${name}</h1>
+              <p class="text-gray-300">${role}</p>
+              <p class="text-sm text-gray-400">${city} • ${email} • ${phone}</p>
+            </div>
+          </div>
+          <div class="mt-6">
+            <h2 class="text-lg font-semibold border-b border-gray-600 pb-1 mb-3">Skills</h2>
+            <ul class="space-y-1 text-sm">
+              ${skills.map(s => `<li>${s}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="mt-6">
+            <h2 class="text-xl font-semibold border-b border-gray-600 pb-1 mb-3">Experience</h2>
+            <div class="text-sm whitespace-pre-line">
+              ${expLines.map(line => `<p>${line}</p>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (template === "white") {
+      return `
+        <div class="p-8 bg-white text-gray-900 min-h-[700px]">
+          <div class="flex items-center gap-4 mb-6">
+            ${imgTag}
+            <div>
+              <h1 class="text-3xl font-bold">${name}</h1>
+              <p class="text-gray-600">${role}</p>
+              <p class="text-sm text-gray-500">${city} • ${email} • ${phone}</p>
+            </div>
+          </div>
+          <div class="mt-6">
+            <h2 class="text-lg font-semibold border-b border-gray-300 pb-1 mb-3">Skills</h2>
+            <ul class="space-y-1 text-sm">
+              ${skills.map(s => `<li>${s}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="mt-6">
+            <h2 class="text-xl font-semibold border-b border-gray-300 pb-1 mb-3">Experience</h2>
+            <div class="text-sm whitespace-pre-line">
+              ${expLines.map(line => `<p>${line}</p>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (template === "blue") {
+      return `
+        <div class="p-8 min-h-[700px]">
+          <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-6 rounded-t-lg flex items-center gap-4">
+            ${imgTag}
+            <div>
+              <h1 class="text-3xl font-bold">${name}</h1>
+              <p class="text-blue-100">${role}</p>
+              <p class="text-sm text-blue-200">${city} • ${email} • ${phone}</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="mb-6">
+              <h2 class="text-lg font-semibold text-gray-800 border-b pb-1 mb-3">Skills</h2>
+              <ul class="space-y-1 text-sm">
+                ${skills.map(s => `<li>${s}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h2 class="text-xl font-semibold text-gray-800 mb-3">Experience</h2>
+              <div class="text-sm text-gray-700 whitespace-pre-line">
+                ${expLines.map(line => `<p>${line}</p>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (template === "modern") {
+      return `
+        <div class="p-8 bg-gradient-to-br from-indigo-50 to-blue-50 min-h-[700px]">
+          <div class="flex items-center justify-between mb-6">
+            ${imgTag}
+            <div class="text-right">
+              <h1 class="text-3xl font-bold text-indigo-800">${name}</h1>
+              <p class="text-indigo-600">${role}</p>
+              <p class="text-sm text-indigo-500">${city} • ${email} • ${phone}</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h2 class="text-lg font-semibold text-indigo-800 border-b border-indigo-300 pb-1 mb-3">Skills</h2>
+              <ul class="space-y-1 text-sm">
+                ${skills.map(s => `<li>${s}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold text-indigo-800 border-b border-indigo-300 pb-1 mb-3">Experience</h2>
+              <div class="text-sm text-indigo-700 whitespace-pre-line">
+                ${expLines.map(line => `<p>${line}</p>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (template === "minimal") {
+      return `
+        <div class="p-8 bg-white min-h-[700px]">
+          <div class="flex items-center gap-4 mb-6">
+            ${imgTag}
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900">${name}</h1>
+              <p class="text-gray-600">${role}</p>
+              <p class="text-sm text-gray-500">${city} • ${email} • ${phone}</p>
+            </div>
+          </div>
+          <div class="mt-6 border-t pt-4 space-y-4">
+            <div>
+              <h2 class="text-lg font-semibold text-gray-800">Skills</h2>
+              <p class="text-sm text-gray-700">${skills.join(", ")}</p>
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold text-gray-800">Experience</h2>
+              <div class="text-sm text-gray-700 whitespace-pre-line">
+                ${expLines.map(line => `<p>${line}</p>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return "";
+  }
+
+  // Resume render kare
+  function renderResume(template = currentTemplate, data = savedData) {
+    const skills = (data.skills || "").split(",").map(s => s.trim()).filter(Boolean);
+    const expLines = (data.experience || "").split("\n").filter(Boolean);
+
+    const templateData = {
+      name: data.name || "Ahmed Ali",
+      role: data.role || "Frontend Developer",
+      city: data.city || "Karachi, Pakistan",
+      email: data.email || "ahmed@example.com",
+      phone: data.phone || "+92 300 1234567",
+      skills,
+      expLines,
+      image: data.image || "",
+    };
+
+    resumeContainer.innerHTML = getTemplateHTML(template, templateData);
+  }
+
+  // Template card pe click
+  templateCards.forEach(card => {
+    card.addEventListener("click", () => {
+      currentTemplate = card.dataset.template;
+      // Save ke baad wala edited data hi show ho
+      renderResume(currentTemplate, savedData);
+      resumePreview.style.display = "block";
+      editForm.style.display = "none";
+    });
+  });
+
+  // Edit button
+  btnEdit.addEventListener("click", () => {
+    editForm.style.display = "block";
+    resumePreview.style.display = "none";
+  });
+
+  // Save button nav
+  btnSave.addEventListener("click", () => {
+    // Form se saari cheezein lekar savedData update karo
+    savedData = {
+      name: inputName.value,
+      role: inputRole.value,
+      city: inputCity.value,
+      email: inputEmail.value,
+      phone: inputPhone.value,
+      skills: inputSkills.value,
+      experience: inputExperience.value,
+      image: savedData.image, // image already handle ho chuki hai
+    };
+
+    // My Resume (personal)
+    const myResumes = JSON.parse(localStorage.getItem("myResumes") || "[]");
+    myResumes.push({ ...savedData, template: currentTemplate });
+    localStorage.setItem("myResumes", JSON.stringify(myResumes));
+
+    // Resume Examples (public)
+    const allSaved = JSON.parse(localStorage.getItem("savedResumes") || "[]");
+    allSaved.push({ ...savedData, template: currentTemplate });
+    localStorage.setItem("savedResumes", JSON.stringify(allSaved));
+
+    // Dono sections update
+    if (typeof renderMyResumes === "function") {
+      renderMyResumes();
+    }
+    if (typeof renderSavedResumes === "function") {
+      renderSavedResumes();
+    }
+
+    // Ab edited data + current template se resume render
+    renderResume(currentTemplate, savedData);
+
+    // , resume preview show
+    resumePreview.style.display = "block";
+    editForm.style.display = "none";
+
+    alert("✅ Resume saved to My Resume & Resume Examples!");
+  });
+
+  // Image upload
+  inputImage.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      loadImageFile(file, (dataUrl) => {
+        savedData.image = dataUrl;
+        renderResume(currentTemplate, savedData);
+      });
+    }
+  });
+
+  // PDF download
+  btnDownloadPDF.addEventListener("click", () => {
+    renderResume(currentTemplate, savedData);
+    const opt = {
+      margin: 0.5,
+      filename: "my-resume.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "in", format: "letter", orientation: "portrait" }
+    };
+    html2pdf().from(resumeContainer).set(opt).save();
+  });
+
+  // Inputs change pe form sync
+  [inputName, inputRole, inputCity, inputEmail, inputPhone, inputSkills, inputExperience].forEach(el => {
+    el.addEventListener("input", () => {
+
+    });
+  });
+
+  // Page load pe last saved resume + template show ho
+  renderResume();
+</script>
+
+
+
+
+
+</body>
+</html>
